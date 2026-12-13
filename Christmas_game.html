@@ -1,0 +1,408 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas Magic Challenge</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 25px 15px;
+  min-height: 100vh;
+  background: linear-gradient(140deg, #073b2c, #126044, #073b2c);
+  color: white;
+  text-align: center;
+  font-family: Arial, sans-serif;
+}
+
+h1 {
+  color: #ffe49a;
+  font-size: 30px;
+}
+
+.card {
+  max-width: 440px;
+  margin: 20px auto;
+  padding: 24px;
+  background: #fffaf0;
+  color: #174b36;
+  border-radius: 22px;
+  box-shadow: 0 10px 35px #001c1680;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+  margin: 20px 0;
+}
+
+input {
+  width: 100%;
+  min-width: 0;
+  height: 85px;
+  text-align: center;
+  font-size: 30px;
+  font-weight: bold;
+  color: #174b36;
+  background: #f0eadc;
+  border: 2px solid #d5c9b0;
+  border-radius: 12px;
+}
+
+input:focus {
+  outline: 3px solid #d8ad4c;
+}
+
+.name {
+  height: 48px;
+  font-size: 17px;
+  margin: 8px 0;
+}
+
+button {
+  padding: 13px 20px;
+  border: 0;
+  border-radius: 10px;
+  background: #b72f3c;
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 6px;
+}
+
+button:hover {
+  background: #922332;
+  transform: scale(1.03);
+}
+
+#error {
+  color: #b72f3c;
+  font-weight: bold;
+}
+
+/* CHRISTMAS CELEBRATION */
+
+#success {
+  display: none;
+  padding: 15px 5px;
+  animation: appear 1.2s ease;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+#success .big {
+  font-size: 45px;
+  margin: 12px 0;
+}
+
+#success h2 {
+  color: #17633b;
+  font-size: 28px;
+}
+
+#success .winner-name {
+  color: #b72f3c;
+  font-size: 32px;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+  margin: 15px 0;
+}
+
+.best {
+  background: linear-gradient(135deg, #b72f3c, #e2a72e);
+  color: white;
+  padding: 18px 10px;
+  border-radius: 18px;
+  font-size: 27px;
+  font-weight: bold;
+  box-shadow: 0 5px 18px #c28a4b66;
+  margin: 20px 0;
+}
+
+.message {
+  font-size: 17px;
+  line-height: 1.7;
+  color: #28543d;
+}
+
+.decoration {
+  font-size: 25px;
+  line-height: 2;
+}
+
+#celebrateAgain {
+  background: #17633b;
+}
+
+#celebrateAgain:hover {
+  background: #0c4729;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>🎄 Christmas Magic 🎄</h1>
+<p>✨ Can you unlock the Christmas mystery? ✨</p>
+
+<!-- CHRISTMAS CHALLENGE -->
+
+<div class="card" id="challenge">
+
+  <h2>🎅 The Christmas Challenge</h2>
+
+  <p>Fill all nine boxes with numbers from 1 to 9.</p>
+  <p>Use each number only once. Good luck!</p>
+
+  <div class="grid" id="grid"></div>
+
+  <input
+    class="name"
+    id="player"
+    maxlength="35"
+    placeholder="Enter your name"
+  >
+
+  <br>
+
+  <button onclick="check()">
+    Submit my solution 🎁
+  </button>
+
+  <button onclick="reset()">
+    Start again
+  </button>
+
+  <p id="error"></p>
+
+  <p style="font-size:13px;color:#777">
+    Christmas Magic Challenge ✨
+  </p>
+
+</div>
+
+<!-- CHRISTMAS SURPRISE AFTER SUCCESS -->
+
+<div class="card" id="success">
+
+  <div class="decoration">
+    ✨ ❄️ 🎄 ❄️ ✨
+  </div>
+
+  <div class="big">🎅🎁🎄</div>
+
+  <h1 style="color:#b72f3c;font-size:36px">
+    MERRY CHRISTMAS!
+  </h1>
+
+  <p class="message">
+    Congratulations,
+  </p>
+
+  <div class="winner-name" id="winner"></div>
+
+  <div class="decoration">
+    🌟 ⭐ 🌟 ⭐ 🌟
+  </div>
+
+  <h2>🎁 YOU DID IT! 🎁</h2>
+
+  <p class="message">
+    You solved the Christmas mystery!
+
+    <br><br>
+
+    But there is something even more important...
+  </p>
+
+  <div class="best">
+    ❤️ YOU ARE THE BEST! ❤️
+  </div>
+
+  <p class="message">
+    You are amazing, wonderful and truly special!
+
+    <br><br>
+
+    May your Christmas be filled with happiness,
+    love, laughter, beautiful moments and lots of magic.
+
+    <br><br>
+
+    Never forget how special you are! ❤️
+  </p>
+
+  <div class="big">
+    🎄✨🎅✨🎄
+  </div>
+
+  <h2 style="color:#b72f3c">
+    HAPPY CHRISTMAS!
+  </h2>
+
+  <div class="decoration">
+    ❄️ 🎁 ⭐ 🎁 ❄️
+  </div>
+
+  <button id="celebrateAgain" onclick="reset()">
+    Play Again 🎄
+  </button>
+
+</div>
+
+<script>
+
+const grid = document.getElementById("grid");
+
+// CREATE THE NINE NUMBER BOXES
+
+for (let i = 0; i < 9; i++) {
+
+  const input = document.createElement("input");
+
+  input.type = "number";
+  input.min = "1";
+  input.max = "9";
+  input.id = "n" + i;
+  input.placeholder = "?";
+
+  input.addEventListener("input", () => {
+
+    if (input.value.length > 1) {
+      input.value = input.value.slice(-1);
+    }
+
+  });
+
+  grid.appendChild(input);
+
+}
+
+
+// CHECK THE ANSWER
+
+function check() {
+
+  const name = document.getElementById("player").value.trim();
+
+  const error = document.getElementById("error");
+
+  const values = Array.from({ length: 9 }, (_, i) =>
+    Number(document.getElementById("n" + i).value)
+  );
+
+  error.textContent = "";
+
+  // CHECK NAME
+
+  if (!name) {
+
+    error.textContent = "Please enter your name! 🎅";
+    return;
+
+  }
+
+  // CHECK NUMBERS
+
+  if (
+    values.some(n => !Number.isInteger(n) || n < 1 || n > 9) ||
+    new Set(values).size !== 9
+  ) {
+
+    error.textContent =
+      "Please use every number from 1 to 9 exactly once. 🎄";
+
+    return;
+
+  }
+
+  // CHECK THE MAGIC SQUARE
+
+  const lines = [
+    [0,1,2],
+    [3,4,5],
+    [6,7,8],
+    [0,3,6],
+    [1,4,7],
+    [2,5,8],
+    [0,4,8],
+    [2,4,6]
+  ];
+
+  const solved = lines.every(line =>
+    line.reduce((sum, i) => sum + values[i], 0) === 15
+  );
+
+  if (!solved) {
+
+    error.textContent =
+      "Not quite! Try another arrangement. 🎄";
+
+    return;
+
+  }
+
+  // SHOW THE CHRISTMAS SURPRISE
+
+  document.getElementById("winner").textContent =
+    name + "! ❤️";
+
+  document.getElementById("challenge").style.display = "none";
+
+  document.getElementById("success").style.display = "block";
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
+}
+
+
+// RESET THE GAME
+
+function reset() {
+
+  for (let i = 0; i < 9; i++) {
+
+    document.getElementById("n" + i).value = "";
+
+  }
+
+  document.getElementById("player").value = "";
+
+  document.getElementById("error").textContent = "";
+
+  document.getElementById("success").style.display = "none";
+
+  document.getElementById("challenge").style.display = "block";
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
+}
+
+</script>
+
+</body>
+</html>
