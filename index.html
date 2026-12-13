@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
 <title>Christmas Magic Challenge</title>
 
 <style>
@@ -15,7 +16,7 @@ body {
   margin: 0;
   padding: 25px 15px;
   min-height: 100vh;
-  background: linear-gradient(140deg, #073b2c, #126044, #073b2c);
+  background: linear-gradient(140deg,#073b2c,#126044,#073b2c);
   color: white;
   text-align: center;
   font-family: Arial, sans-serif;
@@ -27,7 +28,7 @@ h1 {
 }
 
 .card {
-  max-width: 440px;
+  max-width: 460px;
   margin: 20px auto;
   padding: 24px;
   background: #fffaf0;
@@ -38,7 +39,7 @@ h1 {
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3,1fr);
   gap: 9px;
   margin: 20px 0;
 }
@@ -80,15 +81,17 @@ button {
 
 button:hover {
   background: #922332;
-  transform: scale(1.03);
+}
+
+button:disabled {
+  opacity: .6;
+  cursor: wait;
 }
 
 #error {
   color: #b72f3c;
   font-weight: bold;
 }
-
-/* CHRISTMAS CELEBRATION */
 
 #success {
   display: none;
@@ -99,7 +102,7 @@ button:hover {
 @keyframes appear {
   from {
     opacity: 0;
-    transform: scale(0.7);
+    transform: scale(.7);
   }
   to {
     opacity: 1;
@@ -107,17 +110,12 @@ button:hover {
   }
 }
 
-#success .big {
+.big {
   font-size: 45px;
   margin: 12px 0;
 }
 
-#success h2 {
-  color: #17633b;
-  font-size: 28px;
-}
-
-#success .winner-name {
+.winner-name {
   color: #b72f3c;
   font-size: 32px;
   font-weight: bold;
@@ -126,7 +124,7 @@ button:hover {
 }
 
 .best {
-  background: linear-gradient(135deg, #b72f3c, #e2a72e);
+  background: linear-gradient(135deg,#b72f3c,#e2a72e);
   color: white;
   padding: 18px 10px;
   border-radius: 18px;
@@ -151,8 +149,51 @@ button:hover {
   background: #17633b;
 }
 
-#celebrateAgain:hover {
-  background: #0c4729;
+/* HALL OF FAME */
+
+#hallOfFame {
+  max-width: 460px;
+}
+
+.trophy {
+  font-size: 45px;
+}
+
+#players {
+  padding: 0;
+  list-style: none;
+}
+
+#players li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  padding: 12px;
+  margin: 8px 0;
+  background: #f0eadc;
+  border-radius: 10px;
+  color: #174b36;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+.player-date {
+  color: #777;
+  font-size: 11px;
+  font-weight: normal;
+  white-space: nowrap;
+}
+
+#loading {
+  color: #777;
+  font-size: 14px;
+}
+
+#refresh {
+  background: #17633b;
+  font-size: 14px;
 }
 
 </style>
@@ -183,7 +224,7 @@ button:hover {
 
   <br>
 
-  <button onclick="check()">
+  <button id="submitBtn" onclick="check()">
     Submit my solution 🎁
   </button>
 
@@ -199,7 +240,8 @@ button:hover {
 
 </div>
 
-<!-- CHRISTMAS SURPRISE AFTER SUCCESS -->
+
+<!-- CHRISTMAS SUCCESS MESSAGE -->
 
 <div class="card" id="success">
 
@@ -268,9 +310,45 @@ button:hover {
 
 </div>
 
+
+<!-- HALL OF FAME -->
+
+<div class="card" id="hallOfFame">
+
+  <div class="trophy">🏆</div>
+
+  <h2>Christmas Hall of Fame</h2>
+
+  <p>
+    🎄 Our Christmas champions! 🎄
+  </p>
+
+  <p id="loading">
+    Loading Christmas champions...
+  </p>
+
+  <ol id="players"></ol>
+
+  <button id="refresh" onclick="loadHallOfFame()">
+    🔄 Refresh Hall of Fame
+  </button>
+
+  <p style="font-size:12px;color:#777">
+    Every successful player deserves a little Christmas magic! ❤️
+  </p>
+
+</div>
+
+
 <script>
 
+// GOOGLE SHEETS CONNECTION
+
+const SCRIPT_URL =
+"https://script.google.com/macros/s/AKfycbx3Se-_d8sBjwBBYrl-wNRbB_ERzrDRu6LQB8xRl36_7_cEnaX3VzJGy80MCFmmwuaBZw/exec";
+
 const grid = document.getElementById("grid");
+
 
 // CREATE THE NINE NUMBER BOXES
 
@@ -297,21 +375,41 @@ for (let i = 0; i < 9; i++) {
 }
 
 
+// SAVE PLAYER TO GOOGLE SHEETS
+
+async function savePlayer(name) {
+
+  const body = new URLSearchParams();
+  body.append("name", name);
+
+  const response = await fetch(SCRIPT_URL, {
+    method: "POST",
+    mode: "no-cors",
+    body: body
+  });
+
+  // With no-cors the response is opaque.
+  // The request is sent, but its success cannot
+  // be verified directly by the browser.
+
+}
+
+
 // CHECK THE ANSWER
 
-function check() {
+async function check() {
 
   const name = document.getElementById("player").value.trim();
 
   const error = document.getElementById("error");
 
-  const values = Array.from({ length: 9 }, (_, i) =>
-    Number(document.getElementById("n" + i).value)
+  const submitBtn = document.getElementById("submitBtn");
+
+  const values = Array.from({length:9}, (_,i) =>
+    Number(document.getElementById("n"+i).value)
   );
 
   error.textContent = "";
-
-  // CHECK NAME
 
   if (!name) {
 
@@ -319,8 +417,6 @@ function check() {
     return;
 
   }
-
-  // CHECK NUMBERS
 
   if (
     values.some(n => !Number.isInteger(n) || n < 1 || n > 9) ||
@@ -334,8 +430,6 @@ function check() {
 
   }
 
-  // CHECK THE MAGIC SQUARE
-
   const lines = [
     [0,1,2],
     [3,4,5],
@@ -348,7 +442,7 @@ function check() {
   ];
 
   const solved = lines.every(line =>
-    line.reduce((sum, i) => sum + values[i], 0) === 15
+    line.reduce((sum,i) => sum + values[i], 0) === 15
   );
 
   if (!solved) {
@@ -360,19 +454,145 @@ function check() {
 
   }
 
-  // SHOW THE CHRISTMAS SURPRISE
+  // PREVENT MULTIPLE CLICKS
 
-  document.getElementById("winner").textContent =
-    name + "! ❤️";
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Saving your result... 🎁";
 
-  document.getElementById("challenge").style.display = "none";
+  try {
 
-  document.getElementById("success").style.display = "block";
+    await savePlayer(name);
 
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
+    // SHOW CHRISTMAS SURPRISE
+
+    document.getElementById("winner").textContent =
+      name + "! ❤️";
+
+    document.getElementById("challenge").style.display = "none";
+
+    document.getElementById("success").style.display = "block";
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+
+    // REFRESH HALL OF FAME AFTER SAVING
+
+    setTimeout(() => {
+      loadHallOfFame();
+    }, 1800);
+
+  } catch (err) {
+
+    error.textContent =
+      "There was a connection problem. Please try again.";
+
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Submit my solution 🎁";
+
+  }
+
+}
+
+
+// LOAD HALL OF FAME FROM GOOGLE SHEETS
+
+let callbackCounter = 0;
+
+function loadHallOfFame() {
+
+  const players = document.getElementById("players");
+  const loading = document.getElementById("loading");
+
+  loading.textContent = "Loading Christmas champions...";
+
+  players.innerHTML = "";
+
+  const callbackName =
+    "christmasCallback" + (++callbackCounter);
+
+  const script = document.createElement("script");
+
+  const cleanup = () => {
+    delete window[callbackName];
+    script.remove();
+  };
+
+  const timeout = setTimeout(() => {
+    cleanup();
+    loading.textContent =
+      "Unable to load the Hall of Fame. Please refresh.";
+  }, 15000);
+
+  window[callbackName] = function(data) {
+
+    clearTimeout(timeout);
+    cleanup();
+
+    if (!data || !data.success) {
+
+      loading.textContent = "Could not load the champions.";
+      return;
+
+    }
+
+    players.innerHTML = "";
+
+    if (!data.players || data.players.length === 0) {
+
+      loading.textContent =
+        "No champions yet. Be the first! 🎄";
+
+      return;
+
+    }
+
+    loading.textContent =
+      "🎉 " + data.players.length + " successful submissions!";
+
+    data.players.forEach((person, index) => {
+
+      const li = document.createElement("li");
+
+      const name = document.createElement("span");
+
+      const date = document.createElement("span");
+
+      const medal = index === 0 ? "🥇" :
+                    index === 1 ? "🥈" :
+                    index === 2 ? "🥉" : "🎄";
+
+      name.textContent = medal + " " + person.name;
+
+      date.className = "player-date";
+      date.textContent = person.date || "";
+
+      li.appendChild(name);
+      li.appendChild(date);
+
+      players.appendChild(li);
+
+    });
+
+  };
+
+  script.onerror = function() {
+
+    clearTimeout(timeout);
+    cleanup();
+
+    loading.textContent =
+      "Unable to connect. Please try again.";
+
+  };
+
+  script.src =
+    SCRIPT_URL +
+    "?callback=" + encodeURIComponent(callbackName) +
+    "&_=" + Date.now();
+
+  document.body.appendChild(script);
 
 }
 
@@ -382,9 +602,7 @@ function check() {
 function reset() {
 
   for (let i = 0; i < 9; i++) {
-
-    document.getElementById("n" + i).value = "";
-
+    document.getElementById("n"+i).value = "";
   }
 
   document.getElementById("player").value = "";
@@ -395,12 +613,22 @@ function reset() {
 
   document.getElementById("challenge").style.display = "block";
 
+  const submitBtn = document.getElementById("submitBtn");
+
+  submitBtn.disabled = false;
+  submitBtn.textContent = "Submit my solution 🎁";
+
   window.scrollTo({
     top: 0,
     behavior: "smooth"
   });
 
 }
+
+
+// LOAD THE HALL OF FAME WHEN THE WEBSITE OPENS
+
+loadHallOfFame();
 
 </script>
 
